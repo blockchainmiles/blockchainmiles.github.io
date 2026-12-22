@@ -72,7 +72,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #c9cfdb;border-ra
 <button class="tab on" onclick="show(0,this)">9:42 PM · Ceiling leak</button>
 <button class="tab" onclick="show(1,this)">7:15 PM · No hot water</button>
 <button class="tab" onclick="show(2,this)">6:03 PM · Remodel quote</button></div>
-<div class="panel"><blockquote id="q"></blockquote><div class="verdict" id="v"></div></div>
+<div class="panel"><blockquote id="q"></blockquote><div class="verdict" id="v"></div><p class="sans" style="margin:16px 0 6px;font-weight:bold">Hear this call:</p><audio id="a" controls preload="none" style="width:100%"></audio></div>
 <p class="sans" style="color:var(--mut)">Want to hear it in a voice set up for your shop? <a href="#start">Request the walkthrough</a> — we'll run sample calls against your rules before anything is switched on.</p>
 </div></div>
 
@@ -117,13 +117,13 @@ Demo calls on this page are fictional samples. A walkthrough or trial request do
 
 <script>
 var D=[
-{q:"“There's water coming through my kitchen ceiling and it's getting worse. I don't know where the shutoff is.”",
+{a:"demo-call-ceiling-leak.mp3",q:"“There's water coming through my kitchen ceiling and it's getting worse. I don't know where the shutoff is.”",
 v:"<b style='color:var(--red)'>VERDICT: TONIGHT</b><br><br>Caller guided to the main shutoff while on the line. On-call lead notified immediately with name, address, callback number, and a one-line summary. Caller told a callback is coming tonight — and it is."},
-{q:"“Our water heater quit. Five of us, no hot water. Can somebody come tomorrow?”",
+{a:"demo-call-no-hot-water.mp3",q:"“Our water heater quit. Five of us, no hot water. Can somebody come tomorrow?”",
 v:"<b style='color:var(--amber)'>VERDICT: FIRST CALL IN THE MORNING</b><br><br>Uncomfortable, not dangerous. Details, address, and heater age captured; caller told they'll be first on the morning callback list. Nobody's sleep gets broken for it."},
-{q:"“We're thinking about redoing the bathroom this spring. Can I get a quote?”",
+{a:"demo-call-remodel-quote.mp3",q:"“We're thinking about redoing the bathroom this spring. Can I get a quote?”",
 v:"<b style='color:var(--green)'>VERDICT: CAN WAIT — IN YOUR INBOX</b><br><br>Scope, timeline, and contact details captured, photos requested. It lands as a tidy lead for your office hours instead of a voicemail you'll decode tomorrow."}];
-function show(i,btn){document.getElementById('q').textContent=D[i].q;document.getElementById('v').innerHTML=D[i].v;
+function show(i,btn){document.getElementById('q').textContent=D[i].q;document.getElementById('v').innerHTML=D[i].v;var au=document.getElementById('a');au.pause();au.setAttribute('src',D[i].a);au.load();
 document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});btn.classList.add('on')}
 show(0,document.querySelector('.tab'));
 function revealPricing(){var p=document.getElementById('pricing');p.style.display='block';
