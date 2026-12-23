@@ -100,7 +100,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #c9cfdb;border-ra
 
 <section id="start" style="padding-top:0"><div class="eyebrow">Start here</div>
 <h2>Start my free trial — or just see the walkthrough first.</h2>
-<p>Tell us about your shop. This opens an email to our team with your details filled in; nothing is activated and nobody is charged.</p>
+<p>Tell us about your shop. This sends your details straight to our team; nothing is activated and nobody is charged.</p>
 <form onsubmit="return sendForm(event)">
 <label>Your name<input required id="f-name" autocomplete="name"></label>
 <label>Shop name<input required id="f-shop" autocomplete="organization"></label>
@@ -109,7 +109,9 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #c9cfdb;border-ra
 <label class="full">What should wake your on-call lead at night?<textarea id="f-rules" rows="3" placeholder="e.g. Flooding, sewer backup, no heat below freezing…"></textarea></label>
 <div class="full"><button class="cta" style="border:0;cursor:pointer;font-size:17px" type="submit">Request my walkthrough &amp; free trial</button>
 <p class="sans" style="color:var(--mut)">Prefer email? <a href="mailto:hello@neuralsidekick.com?subject=NeverMiss%20walkthrough%20request">hello@neuralsidekick.com</a></p></div>
-</form></section>
+</form>
+<p id="form-done" class="sans" style="display:none;color:var(--green);font-weight:700;font-size:17px">Got it — your request is in. We'll be in touch to set up your walkthrough.</p>
+<p id="form-error" class="sans" style="display:none;color:var(--red)">Something went wrong sending that — please try again, or write to hello@neuralsidekick.com.</p></section>
 
 <footer>Elephant Works · NeverMiss — the calls you can't get to, answered and triaged.<br>
 7635 W. Bluemound Rd, Suite 217 PMB 1004, Milwaukee, WI 53213 · hello@neuralsidekick.com<br>
@@ -129,9 +131,19 @@ show(0,document.querySelector('.tab'));
 function revealPricing(){var p=document.getElementById('pricing');p.style.display='block';
 document.getElementById('pricing-gate').style.display='none';p.scrollIntoView({behavior:'smooth',block:'start'})}
 function sendForm(e){e.preventDefault();
-var s=encodeURIComponent("NeverMiss walkthrough + free trial — "+document.getElementById('f-shop').value);
-var b=encodeURIComponent("Name: "+document.getElementById('f-name').value+"\nShop: "+document.getElementById('f-shop').value+
-"\nTrade: "+document.getElementById('f-trade').value+"\nPhone: "+document.getElementById('f-phone').value+
-"\nWake-up rules: "+document.getElementById('f-rules').value+"\n\nPlease set up my walkthrough and 7-day free customized trial.");
-location.href="mailto:hello@neuralsidekick.com?subject="+s+"&body="+b;return false}
+var btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+document.getElementById('form-error').style.display='none';
+var payload={name:document.getElementById('f-name').value,shop:document.getElementById('f-shop').value,
+trade:document.getElementById('f-trade').value,phone:document.getElementById('f-phone').value,
+rules:document.getElementById('f-rules').value,
+_subject:"NeverMiss walkthrough + free trial — "+document.getElementById('f-shop').value,
+_template:"table",_captcha:"false"};
+fetch("https://formsubmit.co/ajax/d2c36cb698a01d63a5d8fe8f11beef88",{method:"POST",
+headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+.then(function(r){return r.json()}).then(function(d){
+if(d.success==="true"||d.success===true){e.target.style.display='none';
+document.getElementById('form-done').style.display='block'}
+else{throw new Error("send failed")}})
+.catch(function(){btn.disabled=false;document.getElementById('form-error').style.display='block'});
+return false}
 </script></body></html>
