@@ -105,7 +105,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #c9cfdb;border-ra
 <label>Your name<input required id="f-name" autocomplete="name"></label>
 <label>Shop name<input required id="f-shop" autocomplete="organization"></label>
 <label>Trade<select id="f-trade"><option>Plumbing</option><option>HVAC</option><option>Electrical</option><option>Garage door</option><option>Septic</option><option>Appliance repair</option><option>Other home service</option></select></label>
-<label>Best phone<input id="f-phone" type="tel" autocomplete="tel"></label>
+<label>Best phone<input required id="f-phone" type="tel" autocomplete="tel"><span id="phone-error" class="sans" style="display:none;color:var(--red);font-weight:700;font-size:13px">We need a phone number to set up your trial.</span></label>
 <label class="full">What should wake your on-call lead at night?<textarea id="f-rules" rows="3" placeholder="e.g. Flooding, sewer backup, no heat below freezing…"></textarea></label>
 <div class="full"><button class="cta" style="border:0;cursor:pointer;font-size:17px" type="submit">Request my walkthrough &amp; free trial</button>
 <p class="sans" style="color:var(--mut)">Prefer email? <a href="mailto:hello@neuralsidekick.com?subject=NeverMiss%20walkthrough%20request">hello@neuralsidekick.com</a></p></div>
@@ -131,6 +131,9 @@ show(0,document.querySelector('.tab'));
 function revealPricing(){var p=document.getElementById('pricing');p.style.display='block';
 document.getElementById('pricing-gate').style.display='none';p.scrollIntoView({behavior:'smooth',block:'start'})}
 function sendForm(e){e.preventDefault();
+var phoneEl=document.getElementById('f-phone');
+if(!phoneEl.value.trim()){document.getElementById('phone-error').style.display='block';phoneEl.focus();return false}
+document.getElementById('phone-error').style.display='none';
 var btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
 document.getElementById('form-error').style.display='none';
 var payload={name:document.getElementById('f-name').value,shop:document.getElementById('f-shop').value,
